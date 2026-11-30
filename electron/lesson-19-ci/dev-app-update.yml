@@ -1,0 +1,4 @@
+# Only used when the app runs from source (not packaged)
+provider: generic
+url: http://localhost/not-used
+updaterCacheDirName: expense-tracker-desktop-updater

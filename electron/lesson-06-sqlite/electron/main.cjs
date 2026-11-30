@@ -1,0 +1,161 @@
+const { app, BrowserWindow, ipcMain, session, dialog } = require('electron');
+const path = require('node:path');
+const fs = require('node:fs/promises');
+const { openDb, createStore } = require('./db.cjs');
+
+const isDev = process.argv.includes('--dev');
+
+// Production only: our own files may run, nothing else
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+].join('; ');
+
+function isValidExpense(e) {
+  return (
+    typeof e === 'object' &&
+    e !== null &&
+    typeof e.title === 'string' &&
+    e.title.length <= 100 &&
+    Number.isFinite(e.amount) &&
+    e.amount > 0 &&
+    typeof e.category === 'string' &&
+    typeof e.date === 'string'
+  );
+}
+
+// CSV: one line per expense. A title with a comma goes inside quotes.
+const cell = (v) => {
+  const s = String(v);
+  return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+};
+
+function toCsv(expenses) {
+  const rows = expenses.map((e) =>
+    [e.id, e.title, e.amount, e.category, e.date].map(cell).join(',')
+  );
+  return ['id,title,amount,category,date', ...rows].join('\n') + '\n';
+}
+
+function parseLine(line) {
+  const out = [];
+  let cur = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cur += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  return [...out, cur];
+}
+
+// ---- the database lives in ONE file in the user data folder -------------------------------
+let store;
+function startDatabase() {
+  const db = openDb(path.join(app.getPath('userData'), 'expenses.db'));
+  store = createStore(db);
+  importOldJson(); // lesson 4/5 users: bring their expenses.json along, once
+}
+
+async function importOldJson() {
+  const oldFile = path.join(app.getPath('userData'), 'expenses.json');
+  if (store.count() > 0) return;
+  try {
+    const old = JSON.parse(await fs.readFile(oldFile, 'utf8'));
+    const rows = old.filter(isValidExpense);
+    if (rows.length) store.addMany(rows);
+    await fs.rename(oldFile, oldFile + '.bak'); // keep a backup, never delete user data
+  } catch {
+    // no old file: nothing to import
+  }
+}
+
+ipcMain.handle('expenses:list', () => store.list());
+
+ipcMain.handle('expenses:add', (event, expense) => {
+  if (!isValidExpense(expense)) throw new Error('Invalid expense');
+  return store.add(expense);
+});
+
+ipcMain.handle('expenses:remove', (event, id) => {
+  if (!Number.isInteger(id)) throw new Error('Invalid id');
+  return store.remove(id) === 1;
+});
+
+ipcMain.handle('expenses:stats', () => store.stats());
+
+// Export reads straight from the database: the page cannot send us fake data any more
+ipcMain.handle('expenses:export-csv', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  const { canceled, filePath } = await dialog.showSaveDialog(win, {
+    title: 'Export expenses',
+    defaultPath: 'expenses.csv',
+    filters: [{ name: 'CSV file', extensions: ['csv'] }],
+  });
+  if (canceled) return { canceled: true };
+  const expenses = store.list();
+  await fs.writeFile(filePath, toCsv(expenses));
+  return { canceled: false, filePath, count: expenses.length };
+});
+
+ipcMain.handle('expenses:import-csv', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  const { canceled, filePaths } = await dialog.showOpenDialog(win, {
+    title: 'Import expenses',
+    properties: ['openFile'],
+    filters: [{ name: 'CSV file', extensions: ['csv'] }],
+  });
+  if (canceled) return { canceled: true };
+  const text = await fs.readFile(filePaths[0], 'utf8');
+  const lines = text.split(/\r?\n/).slice(1).filter((l) => l.trim());
+  const rows = lines.map((line) => {
+    const [, title, amount, category, date] = parseLine(line);
+    return { title, amount: Number(amount), category, date };
+  });
+  const good = rows.filter(isValidExpense);
+  store.addMany(good); // one transaction
+  return { canceled: false, imported: good.length, skipped: rows.length - good.length };
+});
+
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 1100,
+    height: 760,
+    title: 'Expense Tracker',
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
+    },
+  });
+
+  if (isDev) {
+    win.loadURL('http://localhost:5173'); // Vite dev server: hot reload
+  } else {
+    win.loadFile(path.join(__dirname, '../dist/index.html')); // built files
+  }
+}
+
+app.whenReady().then(() => {
+  startDatabase();
+  if (!isDev) {
+    session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+      callback({
+        responseHeaders: {
+          ...details.responseHeaders,
+          'Content-Security-Policy': [CSP],
+        },
+      });
+    });
+  }
+  createWindow();
+});
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') app.quit();
+});

@@ -1,0 +1,18 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('expensesApi', {
+  list: () => ipcRenderer.invoke('expenses:list'),
+  add: (expense) => ipcRenderer.invoke('expenses:add', expense),
+  remove: (id) => ipcRenderer.invoke('expenses:remove', id),
+  stats: () => ipcRenderer.invoke('expenses:stats'),
+  exportCsv: () => ipcRenderer.invoke('expenses:export-csv'),
+  importCsv: () => ipcRenderer.invoke('expenses:import-csv'),
+  showExpenseMenu: (expense) => ipcRenderer.invoke('expenses:context-menu', expense),
+  openLink: (key) => ipcRenderer.invoke('help:open-link', key),
+  // Menu clicks arrive as plain strings. We pass only the string on: never the raw event
+  onMenuAction: (callback) => {
+    const listener = (event, action) => callback(action);
+    ipcRenderer.on('menu:action', listener);
+    return () => ipcRenderer.removeListener('menu:action', listener);
+  },
+});
