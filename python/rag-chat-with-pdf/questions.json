@@ -1,0 +1,19 @@
+[
+  {"q": "What is the minimum attendance needed to sit the exam?", "gold": "78%"},
+  {"q": "How much is the condonation fee per subject?", "gold": "1,500"},
+  {"q": "What time does the library close on weekdays?", "gold": "9:00 PM"},
+  {"q": "Who is the hostel warden?", "gold": "Meera Iyer"},
+  {"q": "What is the monthly hostel mess fee?", "gold": "4,200"},
+  {"q": "What is the re-evaluation fee per paper?", "gold": "Rs 800"},
+  {"q": "Which CGPA gets the Orion Merit Scholarship?", "gold": "9.0"},
+  {"q": "What was the median placement package in 2025?", "gold": "6.5"},
+  {"q": "How much is the bus pass for a route beyond 15 km?", "gold": "24,000"},
+  {"q": "What is the tuition fee for M.Tech per semester?", "gold": "78,000"},
+  {"q": "When does the robotics club meet?", "gold": "Wednesdays"},
+  {"q": "What is the fine for smoking on campus?", "gold": "2,000"},
+  {"q": "What is the anti-ragging helpline number?", "gold": "1800-555-0142"},
+  {"q": "How much data does each student get on Wi-Fi per month?", "gold": "60 GB"},
+  {"q": "What is the refund processing charge on withdrawal?", "gold": "5,000"},
+  {"q": "What is the capital of France?", "gold": null},
+  {"q": "What is the hostel curfew on Sundays at the Pune campus?", "gold": null}
+]

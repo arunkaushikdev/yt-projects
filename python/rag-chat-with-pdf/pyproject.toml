@@ -1,0 +1,10 @@
+[project]
+name = "rag-chat-with-pdf"
+version = "0.1.0"
+description = "Chat with your PDF: RAG from scratch with Gemini, plus evals"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "ollama>=0.6.3",
+    "pypdf>=7.1.1",
+]

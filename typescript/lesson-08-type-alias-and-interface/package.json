@@ -1,0 +1,9 @@
+{
+  "name": "lesson-08-type-alias-and-interface",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

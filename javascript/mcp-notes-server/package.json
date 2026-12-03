@@ -1,0 +1,21 @@
+{
+  "name": "mcp-notes-server",
+  "version": "1.0.0",
+  "description": "Your own MCP server in TypeScript: give any AI app tools to save and search your study notes",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "client": "tsx src/client.ts",
+    "test": "tsx src/test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  }
+}

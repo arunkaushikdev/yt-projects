@@ -1,0 +1,9 @@
+{
+  "name": "lesson-09-union-and-literal-types",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

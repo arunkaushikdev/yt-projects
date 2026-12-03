@@ -21,7 +21,20 @@ Each folder is a complete, separate project – open the one from the video you 
 | Todo App – Part 2: Priority, Filters, LocalStorage | Intermediate | [react/todo-app-part-2-priority-filters-localstorage](react/todo-app-part-2-priority-filters-localstorage) | [Watch](https://youtu.be/XG7bUof6yJE) |
 | Todo App – Part 3: Deploy to GitHub Pages | Deploy | [react/todo-app-part-3-deploy-github-pages](react/todo-app-part-3-deploy-github-pages) | [Watch](https://youtu.be/84elVi2oCMI) |
 
-## How to run any project
+## AI projects in Python
+
+| Project | Level | Folder | Video |
+|---|---|---|---|
+| Chat with your PDF: RAG from scratch (local, with eval) | AI project | [python/rag-chat-with-pdf](python/rag-chat-with-pdf) | [Watch](https://youtu.be/k_EGix1tYIw) |
+| AI agent from scratch: tool calling (local, with eval) | AI project | [python/tool-calling-agent](python/tool-calling-agent) | [Watch](https://youtu.be/yWMGzCRqGhI) |
+
+## AI projects in JavaScript
+
+| Project | Level | Folder | Video |
+|---|---|---|---|
+| Build your own MCP server in TypeScript | AI project | [javascript/mcp-notes-server](javascript/mcp-notes-server) | [Watch](https://youtu.be/44fB2b_rjJM) |
+
+## How to run any React project
 ```bash
 git clone https://github.com/arunkaushikdev/yt-projects.git
 cd yt-projects/react/<project-folder>
@@ -29,5 +42,7 @@ npm install
 npm run dev
 ```
 You need [Node.js](https://nodejs.org) 20 or newer.
+
+Python projects: see the README inside each folder (Python 3.12+, models run locally with [Ollama](https://ollama.com)).
 
 ⭐ If a project helped you, star this repo and subscribe to the channel!

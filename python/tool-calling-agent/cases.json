@@ -1,0 +1,12 @@
+[
+  {"q": "How much did I spend on food?", "tools": ["total_spent"], "gold": "98.10"},
+  {"q": "What is my total spending on books?", "tools": ["total_spent"], "gold": "60"},
+  {"q": "What is my total spending across everything?", "tools": ["total_spent"], "gold": "266.09"},
+  {"q": "Show my last 2 fun expenses.", "tools": ["list_expenses"], "gold": "concert"},
+  {"q": "What was my total spending, and what is that divided by 4?", "tools": ["total_spent", "calculate"], "gold": "66.5"},
+  {"q": "How much more did I spend on food than on fun?", "tools": ["total_spent", "calculate"], "gold": "48.11"},
+  {"q": "How much did I spend on books and fun together?", "tools": ["total_spent", "calculate"], "gold": "109.99"},
+  {"q": "Add a 7.50 food expense for tea.", "tools": ["add_expense"], "gold": "7.5"},
+  {"q": "What is the capital of France?", "tools": [], "gold": "Paris"},
+  {"q": "Hi, who are you?", "tools": [], "gold": ""}
+]

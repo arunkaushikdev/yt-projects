@@ -1,0 +1,9 @@
+{
+  "name": "lesson-06-functions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
