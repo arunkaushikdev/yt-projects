@@ -1,0 +1,9 @@
+{
+  "name": "lesson-21-utility-types",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "lesson-30-task-manager-part-2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
