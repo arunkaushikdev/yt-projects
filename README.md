@@ -21,6 +21,10 @@ Each folder is a complete, separate project – open the one from the video you 
 | Todo App – Part 2: Priority, Filters, LocalStorage | Intermediate | [react/todo-app-part-2-priority-filters-localstorage](react/todo-app-part-2-priority-filters-localstorage) | [Watch](https://youtu.be/XG7bUof6yJE) |
 | Todo App – Part 3: Deploy to GitHub Pages | Deploy | [react/todo-app-part-3-deploy-github-pages](react/todo-app-part-3-deploy-github-pages) | [Watch](https://youtu.be/84elVi2oCMI) |
 
+## Python from Beginning
+
+30 lessons, one folder each (`python/lesson-01-...` to `python/lesson-30-final-project`), Python 3.12+. [Playlist](https://www.youtube.com/playlist?list=PLaaSeDcS149Y), publishing daily from 30 March 2027.
+
 ## AI projects in Python
 
 | Project | Level | Folder | Video |
