@@ -25,6 +25,10 @@ Each folder is a complete, separate project – open the one from the video you 
 
 30 lessons, one folder each (`python/lesson-01-...` to `python/lesson-30-final-project`), Python 3.12+. [Playlist](https://www.youtube.com/playlist?list=PLaaSeDcS149Y), publishing daily from 30 March 2027.
 
+## DSA Visualized in TypeScript
+
+30 lessons (concept + interview questions for 15 topics), one folder each in [dsa-typescript](dsa-typescript). Publishing daily from 28 February 2027.
+
 ## AI projects in Python
 
 | Project | Level | Folder | Video |
