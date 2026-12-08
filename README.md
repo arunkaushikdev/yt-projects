@@ -27,7 +27,7 @@ Each folder is a complete, separate project – open the one from the video you 
 
 ## DSA Visualized in TypeScript
 
-30 lessons (concept + interview questions for 15 topics), one folder each in [dsa-typescript](dsa-typescript). Publishing daily from 28 February 2027.
+30 lessons (concept + interview questions for 15 topics), one folder each in [dsa-typescript](dsa-typescript). [Playlist](https://www.youtube.com/playlist?list=PLXPh_QXKNmM8), publishing daily from 28 February 2027.
 
 ## AI projects in Python
 
