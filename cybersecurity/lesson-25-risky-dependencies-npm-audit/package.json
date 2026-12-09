@@ -1,0 +1,6 @@
+{
+  "name": "lesson-25-risky-dependencies-npm-audit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module"
+}

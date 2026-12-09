@@ -1,0 +1,6 @@
+{
+  "name": "lesson-19-idor-broken-access-control",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module"
+}
