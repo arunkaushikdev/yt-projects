@@ -27,7 +27,7 @@ Each folder is a complete, separate project – open the one from the video you 
 
 ## Java from Beginning
 
-30 lessons, one folder each in [java](java) (`lesson-01-intro-and-setup` to `lesson-30-...`), JDK 17 or newer, no dependencies. Run any lesson with `java src/Main.java`. Publishing daily from 25 June 2027.
+30 lessons, one folder each in [java](java) (`lesson-01-intro-and-setup` to `lesson-30-...`), JDK 17 or newer, no dependencies. Run any lesson with `java src/Main.java`. Publishing daily from 25 June 2027. Playlist: https://www.youtube.com/playlist?list=PLEAD7TQgoP6E
 
 ## Cybersecurity Explained with Practicals
 
