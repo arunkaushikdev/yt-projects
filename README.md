@@ -25,6 +25,10 @@ Each folder is a complete, separate project – open the one from the video you 
 
 30 lessons, one folder each (`python/lesson-01-...` to `python/lesson-30-final-project`), Python 3.12+. [Playlist](https://www.youtube.com/playlist?list=PLaaSeDcS149Y), publishing daily from 30 March 2027.
 
+## Java from Beginning
+
+30 lessons, one folder each in [java](java) (`lesson-01-intro-and-setup` to `lesson-30-...`), JDK 17 or newer, no dependencies. Run any lesson with `java src/Main.java`. Publishing daily from 25 June 2027.
+
 ## Cybersecurity Explained with Practicals
 
 28 lessons, one folder each in [cybersecurity](cybersecurity) (`lesson-01-what-is-cybersecurity` to `lesson-28-...`), Node.js 22+, no dependencies. Every attack runs only against our own tiny demo code on localhost, and every attack is followed by its fix. For education only: attack only your own code. [Playlist](https://www.youtube.com/playlist?list=PLMKGso2B8CgQ), publishing daily from 28 May 2027.
